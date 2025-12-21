@@ -6,4 +6,9 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "langchain==0.3.26",
+    "langchain-openai==0.3.28",
+    "mcp==1.18.0",
+    "mcp-server==0.1.4",
+    "numpy==2.3.2",
+    "pydantic==2.11.7",
 ]
