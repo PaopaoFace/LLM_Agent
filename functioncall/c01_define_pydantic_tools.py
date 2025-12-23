@@ -1,7 +1,7 @@
 from pydantic.v1 import BaseModel,Field
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import ToolMessage, HumanMessage
-from agent_learn.config import Config
+from llm_config.config import Config
 from functioncall.c01_define_tools import llm_with_tools, ai_msg
 
 conf = Config()

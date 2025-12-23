@@ -2,7 +2,7 @@ from langchain_openai import ChatOpenAI
 from langchain_core.tools import tool
 from langchain_core.messages import ToolMessage, HumanMessage
 
-from agent_learn.config import Config
+from llm_config.config import Config
 
 conf = Config()
 
