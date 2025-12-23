@@ -14,6 +14,7 @@ MCP 客户端调用，使用Agent方式调用MCP server
 """
 
 import asyncio
+from llm_config.config import Config
 from langchain_mcp_adapters.tools import load_mcp_tools
 from langchain_openai import ChatOpenAI
 from langchain.agents import create_tool_calling_agent, AgentExecutor
@@ -23,7 +24,6 @@ from mcp import ClientSession,StdioServerParameters
 from mcp.client.stdio import stdio_client
 from sympy.physics.units import temperature
 
-from llm_config.config import Config
 from mcp_base.stdio.client_direct import server_script
 
 # Mcp 服务器路劲

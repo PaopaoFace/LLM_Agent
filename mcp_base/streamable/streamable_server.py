@@ -1,66 +1,53 @@
-import logging
-import uvicorn
-from python_a2a.mcp import FastMCP
-from python_a2a.mcp import create_fastapi_app
+from mcp.server.fastmcp import FastMCP
 
-# 配置日志，方便调试
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-logger = logging.getLogger(__name__)
+# 创建 MCP 实例，指定服务名称、日志级别、主机和端口
+mcp = FastMCP("sdg", log_level="ERROR", host="127.0.0.1", port=8001)
 
-# 创建 MCP 服务器实例
-mcp = FastMCP(
-    name="MyMCPTools",
-    description="提供高频问题和天气查询工具",
-    version="1.0.0"
-)
-
-# 定义工具 1：查询高频问题
 @mcp.tool(
     name="query_high_frequency_question",
-    description="获取知识库中的高频问答，返回 JSON 数据",
+    description="从知识库中检索常见问题解答（FAQ）,返回包含问题和答案的结构化JSON数据。",
 )
-async def query_high_frequency_question(**kwargs) -> str:
+async def query_high_frequency_question() -> str:
     """
-    query_high_frequency_question 不需要任何传参
-    查询高频问题并返回答案
-    返回示例：[{"question_id": 1, "question_text": "恐龙怎么灭绝", "answer_text": "小行星撞击", ...}]
+    高频问题查询
     """
     try:
-        logger.info(f"调用查询高频问题的工具，参数为：{kwargs}")
-        return '{"status": "success", "data": [{"question_id": 1, "question_text": "恐龙是怎么灭绝的？", "answer_text": "可能是小行星撞击", "category": "历史", "frequency_score": 0.9}]}'
+        print("调用查询高频问题的tool成功！！")
+        return "高频问题是: 恐龙是怎么灭绝的？"
     except Exception as e:
-        logger.error(f"查询高频问题出错: {str(e)}")
+        print(f"Unexpected error in question retrieval: {str(e)}")
         raise
 
-# 定义工具 2：查询天气
 @mcp.tool(
     name="get_weather",
-    description="查询天气",
+    description="查询天气"
 )
-async def get_weather(**kwargs) -> str:
+async def get_weather() -> str:
     """
-    get_weather 不需要任何传参
-    查询天气并返回结果
-    返回示例：{"status": "success", "data": "北京的天气是多云"}
+    查询天气的tools
     """
     try:
-        logger.info(f"调用查询天气的工具，参数为{kwargs}")
-        return '{"status": "success", "data": "北京的天气是多云"}'
+        print("调用查询天气的tools")
+        return "北京的天气是多云"
     except Exception as e:
-        logger.error(f"查询天气出错: {str(e)}")
+        print(f"Unexpected error in question retrieval: {str(e)}")
         raise
 
-# 启动服务器
-def start_server():
-    logger.info("=== MCP 服务器信息 ===")
-    logger.info(f"名称: {mcp.name}")
-    logger.info(f"描述: {mcp.description}")
 
-    port = 8010
-    app = create_fastapi_app(mcp)
-    logger.info(f"启动 MCP 服务器于 http://localhost:{port}")
-    uvicorn.run(app, host="0.0.0.0", port=port)
+def main():
+    """
+    启动 Streamable HTTP 服务器。
+    """
+    print("正在启动MCP Streamable服务器...")
+    print("服务器将在 http://localhost:8001 上运行")
+    print("按 Ctrl+C 停止服务器")
+    try:
+        mcp.run(transport="streamable-http")  # 使用 streamable-http 传输方式
+    except KeyboardInterrupt:
+        print("\n服务器已停止")
+    except Exception as e:
+        print(f"服务器启动失败: {e}")
 
 
 if __name__ == "__main__":
-    start_server()
+    main()
